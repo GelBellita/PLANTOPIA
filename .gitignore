@@ -33,3 +33,8 @@ Plantopia/wwwroot/images/profiles/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local SQLite demo database
+*.db
+*.db-shm
+*.db-wal

@@ -126,6 +126,21 @@ namespace Plantopia.Data
                 new Plant { Id = 37, Name = "String of Hearts", Category = "Hanging Plants", Tags = "NewArrival", Badge = "New", Price = 650, Rating = "4.8 (510)", ImageUrl = "/images/String hearts.jpg", Description = "Delicate heart-shaped leaves on long trailing vines. A romantic and elegant hanging plant." },
                 new Plant { Id = 38, Name = "Jade Plant", Category = "Hanging Plants", Tags = "BestSeller", Badge = "Hot", Price = 390, Rating = "4.6 (360)", ImageUrl = "/images/Jade Plant.png", Description = "Thick glossy oval leaves on woody stems. A symbol of good luck and prosperity." }
             );
+
+            // SQLite (used for the hosted demo) cannot sort or compare decimal
+            // columns, so store them as REAL there. SQL Server is unchanged.
+            if (Database.IsSqlite())
+            {
+                foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+                {
+                    foreach (var property in entityType.GetProperties()
+                                 .Where(p => p.ClrType == typeof(decimal) || p.ClrType == typeof(decimal?)))
+                    {
+                        property.SetColumnType("REAL");
+                        property.SetProviderClrType(typeof(double));
+                    }
+                }
+            }
         }
     }
 }
